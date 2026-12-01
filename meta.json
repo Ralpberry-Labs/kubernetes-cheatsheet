@@ -1,0 +1,5 @@
+{
+  "description": "Kubernetes cheat sheet: kubectl commands for contexts, get, describe, logs, exec, port-forward, rollouts, scaling and debugging, plus schema-validated YAML examples for Deployments, Services, Ingress, Gateway API, ConfigMaps, Secrets, StatefulSets, Jobs, RBAC and NetworkPolicies.",
+  "topics": ["kubernetes", "kubectl", "kubernetes-cheatsheet", "kubectl-cheatsheet", "k8s", "cheatsheet", "yaml", "devops", "cka", "ckad", "helm", "kustomize", "gateway-api", "cloud-native"],
+  "pages": true
+}

@@ -1,0 +1,12 @@
+# A standalone PersistentVolumeClaim, dynamically provisioned by a StorageClass.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads
+  namespace: demo
+spec:
+  accessModes: ["ReadWriteOnce"]   # ReadWriteMany needs a storage backend that supports it
+  # storageClassName: standard     # omit to use the cluster's default StorageClass
+  resources:
+    requests:
+      storage: 5Gi

@@ -1,0 +1,17 @@
+# Apply everything with:  kubectl apply -k manifests/
+# (create the postgres-auth secret first, see the README)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace.yaml
+  - 01-configmap-secret.yaml
+  - 02-deployment.yaml
+  - 03-service.yaml
+  - 06-hpa-pdb.yaml
+  - 07-job-cronjob.yaml
+  - 08-statefulset.yaml
+  - 09-pvc.yaml
+  - 10-networkpolicy.yaml
+  - 11-rbac.yaml
+  - 12-daemonset.yaml
+# 04-ingress.yaml and 05-gateway-httproute.yaml need a controller: add them when you have one.

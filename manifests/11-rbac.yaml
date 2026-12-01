@@ -1,0 +1,30 @@
+# A ServiceAccount that can read pods and their logs in one namespace.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: log-reader
+  namespace: demo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-log-reader
+  namespace: demo
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: log-reader-binding
+  namespace: demo
+subjects:
+  - kind: ServiceAccount
+    name: log-reader
+    namespace: demo
+roleRef:
+  kind: Role
+  name: pod-log-reader
+  apiGroup: rbac.authorization.k8s.io
